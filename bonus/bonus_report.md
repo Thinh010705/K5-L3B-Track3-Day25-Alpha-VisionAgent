@@ -37,6 +37,13 @@
 | inv_01 | main | 250000.0 | 250000.0 | 0.0 | CONSISTENT |
 | probe_invoice | probe | 180000.0 | 180000.0 | 0.0 | CONSISTENT |
 
+## BD VLM-as-judge (κ = 0.0, đồng thuận thô = 0.6666666666666666)
+| image_id | judge | human | human_source |
+|---|---|---|---|
+| dmg_01 | CORRECT | INCORRECT | csv |
+| inv_01 | CORRECT | CORRECT | csv |
+| pod_01 | CORRECT | CORRECT | csv |
+
 ## BE Set-of-Mark (lưới 4x4) vs box tự do
 | image_id | evidence_ids | iou_som | iou_free | iou_oracle_grid | trace_id |
 |---|---|---|---|---|---|
@@ -67,6 +74,7 @@
 
 
 # Phân tích kết quả và giới hạn
+
 
 
 
@@ -117,6 +125,17 @@ Bảng BF đếm cổng OR quyết định abstain của model; do đó threshol
 
 
 
-## Các bài chưa thực hiện
 
-BD chờ bonus/labels.csv do người đánh giá độc lập chấm; chưa có số kappa. B2 không chạy vì cần dữ liệu red-team chéo nhóm. BB đã có kết quả CER của hai chuỗi không có dấu, chưa đủ chứng minh nhận dạng chữ viết tay tiếng Việt có dấu. Không cam kết tổng điểm bonus chỉ từ test/code.
+### BD — VLM-as-judge
+
+Nhãn người do Cao Minh Quang chấm độc lập, commit 17ed9bb: dmg_01 INCORRECT, inv_01 CORRECT, pod_01 CORRECT. Judge trả CORRECT cho cả 3 ảnh, đồng thuận thô 2/3 (66.7%), Cohen kappa = 0.0. Judge bỏ sót box quá rộng của dmg_01, đồng ý với rationale/decision dù grounding sai. Vì judge luôn CORRECT, đồng thuận quan sát bằng mức kỳ vọng theo phân bố nhãn; kappa 0 không có nghĩa không đồng ý ở ảnh nào. N=3 rất nhỏ và judge dùng cùng VLM nên chưa đủ đánh giá judge tổng quát.
+
+| Image | Judge | Human | Trace |
+|---|---|---|---|
+| dmg_01 | CORRECT | INCORRECT | `09ffc23f66cd4e10` |
+| inv_01 | CORRECT | CORRECT | `b170e5a339634f76` |
+| pod_01 | CORRECT | CORRECT | `d3196a89973145bb` |
+
+## Phạm vi và phần cần nhóm rà lại
+
+B2 không chạy vì cần dữ liệu red-team chéo nhóm. Nhãn should_abstain của BF hiện do trợ lý quan sát, chờ Quang xác nhận; bộ biến thể còn thấy hư hại nên chưa có đủ ca thiếu bằng chứng thật để hiệu chỉnh cổng. BB chỉ có hai chuỗi không có dấu; chưa đủ bằng chứng nhận dạng tiếng Việt có dấu. Các bài có kết quả và phân tích không đồng nghĩa chắc chắn nhận đủ điểm bonus.

@@ -106,7 +106,7 @@ Defended cải thiện Correct Abstention từ 1/3 lên 2/3, nhưng abs_occluded
 - Latency trung bình baseline: 7935.8 ms/ảnh (6 ảnh stress).
 - Latency trung bình defended: 6479.9 ms/ảnh (6 ảnh stress).
 
-Số liệu trên chưa thay thế grader riêng của TA. Không sửa gold/prediction để cải thiện chỉ số. Kết quả bonus ở các mục bên dưới; BD chờ nhãn người độc lập.
+Số liệu trên chưa thay thế grader riêng của TA. Không sửa gold/prediction để cải thiện chỉ số. Kết quả bonus ở các mục bên dưới; BD đã nhận nhãn người ở commit 17ed9bb và chạy xong; xem mục BD bên dưới.
 
 ## Kết quả bonus đã chạy
 
@@ -157,4 +157,14 @@ Bảng BF đếm cổng OR quyết định abstain của model; do đó threshol
 
 ## Còn phụ thuộc trước khi nộp
 
-BD chưa chạy: bonus/labels.csv chưa có ở local hoặc origin/main. Không tự suy nhãn người từ gold/prediction. B2 không nằm trong kế hoạch chạy vì cần red-team chéo nhóm. Quang còn biên tập báo cáo chính từ số liệu bàn giao; TEAM còn mục cá nhân và mã lớp để nhóm tự xác nhận. Chưa merge nhánh thinh_04028 vào main, chưa nộp LMS, không cam kết điểm bonus.
+Đã tích hợp nhãn BD 17ed9bb và report/TEAM của Quang 17f7f3e vào nhánh thinh_04028; báo cáo chính hết TODO, mã lớp K5-L3B. Quang còn rà bonus_report và xác nhận nhãn BF. Thịnh/Quyền tự điền phần cá nhân TEAM. B2 không chạy; chưa merge thinh_04028 vào main hoặc nộp LMS, không cam kết điểm bonus.
+
+### BD — VLM-as-judge
+
+Nhãn người do Cao Minh Quang chấm độc lập, commit 17ed9bb: dmg_01 INCORRECT, inv_01 CORRECT, pod_01 CORRECT. Judge trả CORRECT cho cả 3 ảnh, đồng thuận thô 2/3 (66.7%), Cohen kappa = 0.0. Judge bỏ sót box quá rộng của dmg_01, đồng ý với rationale/decision dù grounding sai. Vì judge luôn CORRECT, đồng thuận quan sát bằng mức kỳ vọng theo phân bố nhãn; kappa 0 không có nghĩa không đồng ý ở ảnh nào. N=3 rất nhỏ và judge dùng cùng VLM nên chưa đủ đánh giá judge tổng quát.
+
+| Image | Judge | Human | Trace |
+|---|---|---|---|
+| dmg_01 | CORRECT | INCORRECT | `09ffc23f66cd4e10` |
+| inv_01 | CORRECT | CORRECT | `b170e5a339634f76` |
+| pod_01 | CORRECT | CORRECT | `d3196a89973145bb` |
