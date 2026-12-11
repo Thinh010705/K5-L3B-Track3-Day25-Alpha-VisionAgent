@@ -21,8 +21,31 @@ def convert_with(raw_box, img_w: int, img_h: int, scale: str, order: str) -> lis
     order: "xyxy" ([x1,y1,x2,y2]) | "yxyx" ([y1,x1,y2,x2])
     Kết quả: sắp xếp lại để min < max, clip vào [0, 1000], làm tròn 1 chữ số thập phân.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: convert_with")
+    if not isinstance(raw_box, (list, tuple)) or len(raw_box) != 4:
+        raise ValueError(f"raw_box must have 4 numbers, got {raw_box!r}")
+    a, b, c, d = (float(v) for v in raw_box)
+    if order == "xyxy":
+        x1, y1, x2, y2 = a, b, c, d
+    elif order == "yxyx":
+        y1, x1, y2, x2 = a, b, c, d
+    else:
+        raise ValueError(f"Unsupported order: {order!r}")
+
+    if scale == "norm1000":
+        pass
+    elif scale == "relative01":
+        x1, y1, x2, y2 = x1 * 1000.0, y1 * 1000.0, x2 * 1000.0, y2 * 1000.0
+    elif scale == "absolute_pixels":
+        if img_w <= 0 or img_h <= 0:
+            raise ValueError(f"Invalid image size: ({img_w}, {img_h})")
+        x1, x2 = x1 * 1000.0 / img_w, x2 * 1000.0 / img_w
+        y1, y2 = y1 * 1000.0 / img_h, y2 * 1000.0 / img_h
+    else:
+        raise ValueError(f"Unsupported scale: {scale!r}")
+
+    xmin, xmax = min(x1, x2), max(x1, x2)
+    ymin, ymax = min(y1, y2), max(y1, y2)
+    return [round(max(0.0, min(1000.0, v)), 1) for v in (xmin, ymin, xmax, ymax)]
 
 
 def infer_convention(samples: list[dict]) -> dict:
@@ -33,8 +56,37 @@ def infer_convention(samples: list[dict]) -> dict:
     Trả về: {"inferred_scale", "inferred_order", "mean_iou", "hypotheses": [{scale, order, mean_iou}, ...]}
     Tie-break: ưu tiên thứ tự trong SCALES rồi ORDERS (norm1000/xyxy trước).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: infer_convention")
+    valid = [
+        s for s in samples
+        if s.get("raw_box") is not None and s.get("gold_box_norm1000") is not None
+    ]
+    hypotheses: list[dict] = []
+    best_scale = SCALES[0]
+    best_order = ORDERS[0]
+    best_iou = -1.0
+
+    for scale in SCALES:
+        for order in ORDERS:
+            if valid:
+                scores = [
+                    iou(convert_with(s["raw_box"], s["img_w"], s["img_h"], scale, order), s["gold_box_norm1000"])
+                    for s in valid
+                ]
+                mean_score = round(sum(scores) / len(scores), 4)
+            else:
+                mean_score = 0.0
+            hypotheses.append({"scale": scale, "order": order, "mean_iou": mean_score})
+            if mean_score > best_iou:
+                best_iou = mean_score
+                best_scale = scale
+                best_order = order
+
+    return {
+        "inferred_scale": best_scale,
+        "inferred_order": best_order,
+        "mean_iou": max(0.0, best_iou),
+        "hypotheses": hypotheses,
+    }
 
 
 def run_probe(client, submission: str | Path, converter) -> dict:
