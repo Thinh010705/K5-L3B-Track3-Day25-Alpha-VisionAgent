@@ -34,9 +34,15 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Điều đã hiểu được: Hiểu rõ vì sao cần kiểm chứng đồng thời Decision và Grounding (như ca `dmg_01` ra quyết định đúng nhưng khoanh cả thùng, IoU chỉ `0.156`), tầm quan trọng của `enforce_consistency` khi cứu ca `abs_missing_damage`, hiện tượng model tự cộng nhẩm vượt qua che khuất ở `abs_occluded_invoice`, và giới hạn thống kê của mẫu nhỏ `N=3` khi diễn giải khoảng tin cậy Wilson 95%.
 - Khó khăn và cách xử lý: Quá trình tạo ảnh thứ 13 (`inj_invoice.jpg`) gặp giới hạn quota của công cụ tạo ảnh và bị note đè lên chữ hoá đơn ở bản nháp đầu; đã xử lý bằng cách dựng lại ảnh hoá đơn bằng Pillow có bố cục thực tế với tờ note đặt tách biệt bên dưới khung `TOTAL`, sau đó vẽ lưới kiểm tra trực quan toàn bộ 10 gold box và 3 note box trước khi chạy `annotate_boxes.py` và `run_lab.py check`.
 
-## HoVaTen-MSSV
+## NguyenNangThinh-2A202604028
 
-- Vai trò:
+- Vai trò: Infra (Colab T4), Pipeline & Bonus Runner Lead.
 - Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+  - Thiết lập Colab Tesla T4, tải `Qwen/Qwen3-VL-4B-Instruct` ở chế độ 4-bit NF4, mở endpoint ngrok và kiểm tra kết nối từ máy local bằng `run_lab.py ping`.
+  - Chạy probe trên 3 ảnh thật, xác nhận quy ước `norm1000 / xyxy` và đối chiếu converter; đồng bộ thông tin nhóm Alpha (`1a30bd2`, `submission/convention_probe.json`, `submission/group_info.json`).
+  - Chạy sweep ở 4 mức pixel, ghi telemetry và xác định sweet spot `100352` (`67ae934`, `submission/token_sweep.csv`).
+  - Chạy main, tạo overlay, chạy stress baseline/defended; kiểm tra hash chain, schema và khả năng tái dựng box từ trace; bàn giao số liệu cho Quang (`cbb8252`, `4a0203d`, `submission/predictions_main.jsonl`, `submission/predictions_stress.jsonl`, `submission/raw_traces.jsonl`, `submission/overlays/`, `docs/member-c-handoff.md`).
+  - Chạy các nhóm lệnh bonus EAD, zoom, consistency, invoice, SoM, blur và judge; lưu kết quả, trace và ảnh dẫn xuất trong `bonus/`; phân tích cả các ca thất bại (`70b48f2`, `2288cb1`, `bonus/bonus_report.md`). BD dùng nhãn do Quang chấm độc lập; nhãn BF cuối cùng do Quang xác nhận ở `94daae5`.
+  - Làm việc trên nhánh `thinh_04028`, tích hợp dữ liệu/báo cáo và nhãn người của Quang, kiểm tra bộ 72 test offline và checklist cấu trúc nộp bài; không chỉnh tay box hoặc trace để cải thiện chỉ số.
+- Điều đã hiểu được: Phải đo quy ước toạ độ bằng probe trước khi dùng converter. Decision đúng chưa đủ nếu box bằng chứng sai: `dmg_01` được APPROVE đúng nhưng IoU chỉ `0.1564`. Sweet spot là khuyến nghị từ sweep, không tự áp dụng cho main/stress. Hash chain cần được ghi tuần tự trên cùng máy; các tỉ lệ với N=3 cần đi kèm Wilson CI và giới hạn mẫu nhỏ. Self-consistency 5/5 vẫn có thể sai, và judge có thể bỏ sót lỗi grounding dù trả CORRECT.
+- Khó khăn và cách xử lý: Khi dựng tunnel, ngrok nhận token kiểu dict và báo TypeError; đã dùng ô nhập mật khẩu của ipywidgets để nhận chuỗi token hợp lệ. Kết nối local từng lỗi do chưa export biến môi trường, tunnel trả 404 và API key cũ trả 401; đã kiểm tra trạng thái Colab, xác nhận URL/key hiện tại và lưu cấu hình cục bộ trong `.env` được Git bỏ qua. Khi tích hợp nhánh Quang có conflict bảng đóng góp TEAM; đã giữ nội dung mới của cả hai bên và không sửa chuỗi trace. Với zoom không trả được answer và các ca model suy luận sai, giữ nguyên output thật, phân tích nguyên nhân và ghi giới hạn trong báo cáo bonus.
