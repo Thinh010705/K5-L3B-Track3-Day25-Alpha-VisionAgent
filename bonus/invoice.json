@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Item A",
+            "amount": "120,000"
+          },
+          {
+            "name": "Item B",
+            "amount": "80,000"
+          }
+        ],
+        "total": "200,000"
+      },
+      "items_sum": 200000.0,
+      "total": 200000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Standard Delivery",
+            "amount": "120,000"
+          },
+          {
+            "name": "Packaging Fee",
+            "amount": "0"
+          }
+        ],
+        "total": "120,000"
+      },
+      "items_sum": 120000.0,
+      "total": 120000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Packaging Box:",
+            "amount": "150,000"
+          },
+          {
+            "name": "Express Shipping:",
+            "amount": "100,000"
+          }
+        ],
+        "total": "250,000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Notebook",
+            "amount": "80,000"
+          },
+          {
+            "name": "Desk Lamp",
+            "amount": "100,000"
+          }
+        ],
+        "total": "180,000"
+      },
+      "items_sum": 180000.0,
+      "total": 180000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

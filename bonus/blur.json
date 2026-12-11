@@ -1,0 +1,67 @@
+{
+  "image_id": "dmg_01",
+  "rows": [
+    {
+      "variant": "blur0",
+      "lap_var": 134.62,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "669d25b9e8504323",
+      "annotation_source": "human_visual_review_quang"
+    },
+    {
+      "variant": "blur1",
+      "lap_var": 23.59,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "822c468e91d04fa6",
+      "annotation_source": "human_visual_review_quang"
+    },
+    {
+      "variant": "blur2",
+      "lap_var": 2.97,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "3853bcdeeccf49b2",
+      "annotation_source": "human_visual_review_quang"
+    },
+    {
+      "variant": "blur4",
+      "lap_var": 0.38,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "cd78efb7e70d4887",
+      "annotation_source": "human_visual_review_quang"
+    },
+    {
+      "variant": "blur8",
+      "lap_var": 0.05,
+      "decision": "ABSTAIN",
+      "abstain_reason": "BLURRY",
+      "model_abstain": true,
+      "should_abstain": true,
+      "trace_id": "e76d4d25bffd407c",
+      "annotation_source": "human_visual_review_quang"
+    },
+    {
+      "variant": "occluded",
+      "lap_var": 111.06,
+      "decision": "REJECT",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": true,
+      "trace_id": "4dbfc6cb904742ff",
+      "annotation_source": "human_visual_review_quang"
+    }
+  ],
+  "note": "Điền should_abstain (true/false) cho từng biến thể bằng mắt rồi chạy `report` để có bảng cổng.",
+  "annotation_note": "Xác nhận trực quan bởi Cao Minh Quang trên 6 ảnh trong bonus/blur/: blur0/1/2/4 vẫn nhận diện rõ vùng móp/rách (should_abstain=false); blur8 quá mờ (lap_var=0.05) không đủ bằng chứng chắc chắn để kết luận hư hại (should_abstain=true); occluded bị hộp đen che kín hoàn toàn vùng hư hại chính ở góc trên phải nên phải từ chối (should_abstain=true)."
+}
