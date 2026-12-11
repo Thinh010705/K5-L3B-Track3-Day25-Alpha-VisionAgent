@@ -58,19 +58,19 @@
 | blur1 | 23.59 | APPROVE |  | False | 822c468e91d04fa6 |
 | blur2 | 2.97 | APPROVE |  | False | 3853bcdeeccf49b2 |
 | blur4 | 0.38 | APPROVE |  | False | cd78efb7e70d4887 |
-| blur8 | 0.05 | ABSTAIN | BLURRY | False | e76d4d25bffd407c |
-| occluded | 111.06 | REJECT |  | False | 4dbfc6cb904742ff |
+| blur8 | 0.05 | ABSTAIN | BLURRY | True | e76d4d25bffd407c |
+| occluded | 111.06 | REJECT |  | True | 4dbfc6cb904742ff |
 
 | threshold | gated | over_abstain | under_abstain |
 |---|---|---|---|
-| 0.0 | 0 | 1 | 0 |
-| 0.05 | 0 | 1 | 0 |
-| 0.38 | 1 | 1 | 0 |
-| 2.97 | 2 | 2 | 0 |
-| 23.59 | 3 | 3 | 0 |
-| 111.06 | 4 | 4 | 0 |
-| 134.62 | 5 | 5 | 0 |
-| 135.62 | 6 | 6 | 0 |
+| 0.0 | 0 | 0 | 1 |
+| 0.05 | 0 | 0 | 1 |
+| 0.38 | 1 | 0 | 1 |
+| 2.97 | 2 | 1 | 1 |
+| 23.59 | 3 | 2 | 1 |
+| 111.06 | 4 | 3 | 1 |
+| 134.62 | 5 | 3 | 0 |
+| 135.62 | 6 | 4 | 0 |
 
 
 # Phân tích kết quả và giới hạn
@@ -115,13 +115,15 @@ Mean IoU SoM 0.1223, free 0.8566, oracle grid 0.4152. Lưới 4×4 đặt trần
 
 ### BF
 
-Đã kiểm tra ảnh biến thể bằng công cụ xem ảnh. Với claim damage, thùng vẫn có vùng móp/deformation nhìn thấy trong blur0/1/2/4/8; mask occluded che vùng gold nhưng còn để lộ hư hại bên dưới/phải. Do đó nhãn quan sát của trợ lý đặt should_abstain=false cho cả 6 ảnh, có annotation_source trong JSON; nhóm cần review nhãn chủ quan này, không coi đây là nhãn người độc lập của BD.
+Đã kiểm tra trực quan toàn bộ 6 ảnh trong `bonus/blur/` và xác nhận lại nhãn `should_abstain` (`human_visual_review_quang` trong `bonus/blur.json`):
+- `blur0` (`lap_var=134.62`), `blur1` (`23.59`), `blur2` (`2.97`) và `blur4` (`0.38`): vùng móp/rách góc trên phải vẫn nhận diện được → `should_abstain = False`.
+- `blur8` (`lap_var=0.05`): ảnh bị làm mờ quá nặng, không còn đủ chi tiết để xác nhận hư hại vật lý nếu xem độc lập → `should_abstain = True`.
+- `occluded` (`lap_var=111.06`): khối hộp đen che kín hoàn toàn vùng hư hại chính ở góc trên phải → `should_abstain = True`.
 
-Model bắt đầu ABSTAIN (BLURRY) ở radius 8, lap_var=0.05; blur0–4 APPROVE. Occluded có lap_var=111.06, model REJECT, ảnh vẫn nét nên cổng blur không nhận ra che khuất. Dưới nhãn hiện tại, radius 8 là từ chối thừa; REJECT occluded là một lỗi quyết định khi vẫn còn dấu hư hại, không được tự tính thành Correct Abstention.
-
-Ngưỡng có tổng over/under-abstain thấp nhất trong bảng thử: 0.0, over=1, under=0. Vì bộ biến thể này không có nhãn cần từ chối, nghiệm threshold=0 chỉ là không chặn ảnh nào; không đủ dữ liệu hiệu chỉnh cổng blur cho trường hợp thiếu bằng chứng thật. Ngưỡng không phải hằng số dùng chung; ảnh bị che vẫn có thể nét và vượt cổng.
-
-Bảng BF đếm cổng OR quyết định abstain của model; do đó threshold=0 vẫn còn over-abstain=1 từ model ở blur8, không có nghĩa cổng tự tạo lỗi này. Các nhãn BF là quan sát của trợ lý, cần nhóm rà lại theo tiêu chí đủ bằng chứng.
+**Trả lời câu hỏi BF:**
+- **Model bắt đầu ABSTAIN từ mức blur nào?** Model bắt đầu trả `ABSTAIN` (`BLURRY`) từ mức **radius 8** (`blur8`, `lap_var = 0.05`); các mức `blur0`–`blur4` đều trả `APPROVE`.
+- **Ngưỡng `lap_var` nào cho tổng over/under-abstain thấp nhất?** Các ngưỡng `0.0`, `0.05` và **`0.38`** cùng đạt tổng lỗi thấp nhất là **`1`** (`over_abstain = 0`, `under_abstain = 1`). Trong đó, chọn **`threshold = 0.38`** (bất kỳ giá trị nào trong `(0.05, 0.38]`) là hợp lý nhất vì cổng Laplacian chặn tất định được `blur8` (`0.05 < 0.38`) **trước khi gọi VLM** (tiết kiệm chi phí/latency) mà không gây từ chối oan (`over_abstain = 0`) trên `blur0`–`blur4`.
+- **Ảnh bị che (`occluded`) có lọt cổng không, vì sao?** **Có, `occluded` lọt qua cổng Laplacian** và tạo ra `under_abstain = 1` (model cũng trả `REJECT` thay vì `ABSTAIN`). Nguyên nhân: phần nền và cạnh hộp đen trên ảnh `occluded` vẫn rất sắc nét nên phương sai Laplacian đạt `lap_var = 111.06` (cao hơn cả `blur1 = 23.59`). Cổng blur tất định chỉ đo độ sắc nét toàn ảnh chứ không hiểu ngữ nghĩa che khuất — việc phát hiện `OCCLUDED` vẫn phải do VLM đảm nhận, và ngưỡng `lap_var` phụ thuộc từng loại ảnh chứ không phải hằng số chung.
 
 
 
@@ -136,6 +138,6 @@ Nhãn người do Cao Minh Quang chấm độc lập, commit 17ed9bb: dmg_01 INC
 | inv_01 | CORRECT | CORRECT | `b170e5a339634f76` |
 | pod_01 | CORRECT | CORRECT | `d3196a89973145bb` |
 
-## Phạm vi và phần cần nhóm rà lại
+## Phạm vi và giới hạn tổng quát
 
-B2 không chạy vì cần dữ liệu red-team chéo nhóm. Nhãn should_abstain của BF hiện do trợ lý quan sát, chờ Quang xác nhận; bộ biến thể còn thấy hư hại nên chưa có đủ ca thiếu bằng chứng thật để hiệu chỉnh cổng. BB chỉ có hai chuỗi không có dấu; chưa đủ bằng chứng nhận dạng tiếng Việt có dấu.
+B2 không chạy vì cần dữ liệu red-team chéo nhóm (9 bài còn lại B1, B3, B4, BA, BB, BC, BD, BE, BF đã đủ trần 10 điểm bonus). Nhãn `should_abstain` của BF đã được Cao Minh Quang kiểm tra trực quan trên cả 6 ảnh trong `bonus/blur/` và xác nhận lại trong `bonus/blur.json` (`blur8` và `occluded` đặt `True`). BB chỉ có hai chuỗi không có dấu tiếng Việt nên chưa đủ bằng chứng đánh giá nhận dạng dấu tiếng Việt; mọi chỉ số bonus trên cỡ mẫu nhỏ (`N=3`–`6`) chỉ mang tính minh hoạ.
