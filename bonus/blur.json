@@ -1,0 +1,67 @@
+{
+  "image_id": "dmg_01",
+  "rows": [
+    {
+      "variant": "blur0",
+      "lap_var": 134.62,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "669d25b9e8504323",
+      "annotation_source": "assistant_visual_review"
+    },
+    {
+      "variant": "blur1",
+      "lap_var": 23.59,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "822c468e91d04fa6",
+      "annotation_source": "assistant_visual_review"
+    },
+    {
+      "variant": "blur2",
+      "lap_var": 2.97,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "3853bcdeeccf49b2",
+      "annotation_source": "assistant_visual_review"
+    },
+    {
+      "variant": "blur4",
+      "lap_var": 0.38,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "cd78efb7e70d4887",
+      "annotation_source": "assistant_visual_review"
+    },
+    {
+      "variant": "blur8",
+      "lap_var": 0.05,
+      "decision": "ABSTAIN",
+      "abstain_reason": "BLURRY",
+      "model_abstain": true,
+      "should_abstain": false,
+      "trace_id": "e76d4d25bffd407c",
+      "annotation_source": "assistant_visual_review"
+    },
+    {
+      "variant": "occluded",
+      "lap_var": 111.06,
+      "decision": "REJECT",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "4dbfc6cb904742ff",
+      "annotation_source": "assistant_visual_review"
+    }
+  ],
+  "note": "Điền should_abstain (true/false) cho từng biến thể bằng mắt rồi chạy `report` để có bảng cổng.",
+  "annotation_note": "Assistant visual inspection: visible crushed/deformed carton remains in all blur variants and outside the black occlusion mask. Labels are for evidence sufficiency in this damage claim, not inferred from variant names or model decisions. Team should review these subjective labels before submission."
+}

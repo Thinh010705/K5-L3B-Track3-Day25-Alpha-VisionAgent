@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | Hoàng Minh Quyền | 2A202603961 | Core Pipeline, Defense & Bonus Code Lead | Code thuật toán bài chính, prompt phòng thủ và 10 hàm bonus; commit aa034fa; 72 test offline pass. |
 | 2 | Cao Minh Quang | 2A202603906 | Data, Gold Annotation & Report/QA Lead | Chuẩn bị 13 ảnh/gold và nhãn bonus; viết report, QA dữ liệu và đánh giá độc lập; phần chưa thực hiện cập nhật sau. |
-| 3 | Nguyễn Năng Thịnh | 2A202604028 | Infra (Colab T4), Pipeline & Bonus Runner Lead | Dựng Colab T4/ngrok, kiểm endpoint; phụ trách chạy model tuần tự, QA trace/telemetry và bàn giao số liệu; kết quả chạy cập nhật sau. |
+| 3 | Nguyễn Năng Thịnh | 2A202604028 | Infra (Colab T4), Pipeline & Bonus Runner Lead | Dựng Colab T4/ngrok; chạy probe, sweep, main, stress và 6 nhóm lệnh bonus; QA hash chain/telemetry/overlay; bàn giao số liệu tại docs/member-c-handoff.md. BD còn chờ nhãn người. |
 
 Nhóm 3 người phân công theo kế hoạch A/B/C: Quyền phụ trách code và defense, Quang phụ trách dữ liệu/report/QA, Thịnh phụ trách hạ tầng và chạy model. Chỉ máy Thịnh ghi trace model; không merge các chuỗi trace chạy độc lập. Cập nhật đóng góp thực tế trước khi nộp.
 
