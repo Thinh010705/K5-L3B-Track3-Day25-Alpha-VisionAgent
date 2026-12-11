@@ -1,9 +1,20 @@
 {
-  "group_name": "TODO",
+  "group_name": "Alpha",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {
+      "name": "Hoàng Minh Quyền",
+      "student_id": "2A202603961",
+      "role": "Core Pipeline, Defense & Bonus Code Lead"
+    },
+    {
+      "name": "Cao Minh Quang",
+      "student_id": "2A202603906",
+      "role": "Data, Gold Annotation & Report/QA Lead"
+    },
+    {
+      "name": "Nguyễn Năng Thịnh",
+      "student_id": "2A202604028",
+      "role": "Infra (Colab T4), Pipeline & Bonus Runner Lead"
+    }
   ]
 }

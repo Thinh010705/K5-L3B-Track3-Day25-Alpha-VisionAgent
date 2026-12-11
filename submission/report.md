@@ -1,7 +1,7 @@
 # Lab 25 — Báo cáo nhóm: Decision-with-Region Evidence (Qwen3-VL-4B host trên Colab T4)
 
-**Nhóm:** TODO (khớp `group_name` trong group_info.json)  
-**Model & hạ tầng:** TODO (vd: `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok)  
+**Nhóm:** Alpha
+**Model & hạ tầng:** `Qwen/Qwen3-VL-4B-Instruct`, 4-bit NF4, Colab T4, ngrok
 
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
 > Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
@@ -12,9 +12,9 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Core Pipeline, Defense & Bonus Code Lead | Hoàn thiện toàn bộ code TODO bài chính (`geometry.py`, `probe.py`, `pipeline.py`, `prompts.py`, `sweep.py`, `overlay.py`, `converter.py`) và 10 hàm bonus (`bonus.py`); đảm bảo 72/72 pytest pass. |
-| TODO | TODO | Data, Gold Annotation & Report/QA Lead | Chuẩn bị 13 ảnh BYOD sạch PII, chạy `prepare_images.py`, gán nhãn `gold.jsonl` & `bonus/bonus_gold.jsonl`, chấm `bonus/labels.csv`, viết `report.md` & `bonus_report.md`, rà soát QA trước khi nộp. |
-| TODO | TODO | Infra (Colab T4), Pipeline & Bonus Runner Lead | Host `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 + ngrok; chạy tuần tự toàn bộ lệnh gọi model bài chính và bonus trên 1 máy duy nhất để bảo toàn hash chain `raw_traces.jsonl`; chốt commit SHA. |
+| Hoàng Minh Quyền | 2A202603961 | Core Pipeline, Defense & Bonus Code Lead | Hoàn thiện toàn bộ code TODO bài chính (`geometry.py`, `probe.py`, `pipeline.py`, `prompts.py`, `sweep.py`, `overlay.py`, `converter.py`) và 10 hàm bonus (`bonus.py`); đảm bảo 72/72 pytest pass. |
+| Cao Minh Quang | 2A202603906 | Data, Gold Annotation & Report/QA Lead | Chuẩn bị 13 ảnh BYOD sạch PII, chạy `prepare_images.py`, gán nhãn `gold.jsonl` & `bonus/bonus_gold.jsonl`, chấm `bonus/labels.csv`, viết `report.md` & `bonus_report.md`, rà soát QA trước khi nộp. |
+| Nguyễn Năng Thịnh | 2A202604028 | Infra (Colab T4), Pipeline & Bonus Runner Lead | Host `Qwen/Qwen3-VL-4B-Instruct` trên Colab T4 + ngrok; chạy tuần tự toàn bộ lệnh gọi model bài chính và bonus trên 1 máy duy nhất để bảo toàn hash chain `raw_traces.jsonl`; chốt commit SHA. |
 
 ## 1. Dataset (BYOD)
 

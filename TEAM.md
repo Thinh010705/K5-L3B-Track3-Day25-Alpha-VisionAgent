@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
+- **Tên nhóm:** Alpha
 - **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Link repo nhóm:** https://github.com/Thinh010705/K5-L3B-Track3-Day25-Alpha-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,14 +11,11 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Hoàng Minh Quyền | 2A202603961 | Core Pipeline, Defense & Bonus Code Lead | Code thuật toán bài chính, prompt phòng thủ và 10 hàm bonus; commit aa034fa; 72 test offline pass. |
+| 2 | Cao Minh Quang | 2A202603906 | Data, Gold Annotation & Report/QA Lead | Chuẩn bị 13 ảnh/gold và nhãn bonus; viết report, QA dữ liệu và đánh giá độc lập; phần chưa thực hiện cập nhật sau. |
+| 3 | Nguyễn Năng Thịnh | 2A202604028 | Infra (Colab T4), Pipeline & Bonus Runner Lead | Dựng Colab T4/ngrok, kiểm endpoint; phụ trách chạy model tuần tự, QA trace/telemetry và bàn giao số liệu; kết quả chạy cập nhật sau. |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+Nhóm 3 người phân công theo kế hoạch A/B/C: Quyền phụ trách code và defense, Quang phụ trách dữ liệu/report/QA, Thịnh phụ trách hạ tầng và chạy model. Chỉ máy Thịnh ghi trace model; không merge các chuỗi trace chạy độc lập. Cập nhật đóng góp thực tế trước khi nộp.
 
 # Cá nhân
 
