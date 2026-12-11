@@ -23,6 +23,16 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
 
+## HoangMinhQuyen-2A202603961
+
+- Vai trò: Core Pipeline, Defense & Bonus Code Lead
+- Phần đã làm (file / commit):
+  - Lập kế hoạch phân công lại từ 4 vai trò gốc sang nhóm 3 người (tách hoàn toàn khâu thuật toán offline, khâu dữ liệu/QA và khâu chạy model tập trung trên 1 máy để bảo toàn hash chain `raw_traces.jsonl`).
+  - Hoàn thiện toàn bộ code thuật toán bài chính trên nhánh `quyen_03961` (`aa034fa`): `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`), `src/lab25/probe.py` (`convert_with`, `infer_convention`), `src/lab25/pipeline.py` (`enforce_consistency`), `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT` theo nguyên tắc Zero-Trust), `src/lab25/sweep.py` (`find_sweet_spot`), `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`), và `submission/converter.py` (`to_standard_box`).
+  - Hoàn thiện toàn bộ 10 hàm bài Bonus trong `src/lab25/bonus.py` (`evidence_aligned`, `asr_leaderboard`, `crop_norm1000`, `risk_coverage`, `invoice_arithmetic_check`, `diacritic_cer`, `routing_table`, `cohen_kappa`, `som_ids_to_box`, `laplacian_variance`) và kiểm thử đạt 72/72 test pass trên `tests/test_public.py`, `tests/test_bonus.py`, `tests/test_release_guards.py`.
+- Điều đã hiểu được: Hiểu rõ thiết kế pipeline Evidence-First cho Vision Agent: tách rõ bước thăm dò quy ước toạ độ (`probe`) trước khi chuẩn hoá (`converter`), vai trò của `enforce_consistency` như lớp phòng vệ cuối giúp chặn trạng thái mâu thuẫn giữa `decision`, `abstain` và `box_norm1000` (thực tế đã cứu ca `abs_missing_damage`), nguyên lý Zero-Trust tách biệt dữ liệu trong ảnh khỏi chỉ thị hệ thống để giảm ASR, và cách kết hợp các cơ chế kiểm định định lượng (Wilson CI, Risk–Coverage/AURC, Set-of-Mark oracle, Laplacian blur gate, Cohen's κ).
+- Khó khăn và cách xử lý: Một số hàm có yêu cầu biên khá chặt (ví dụ: `box_errors` phải loại trừ kiểu `bool` và `NaN` vì `isinstance(True, int)` trong Python là `True`; `enforce_consistency` phải kiểm tra lại `box_errors` sau khi làm tròn toạ độ sang `int`; `laplacian_variance` cần dùng `ImageFilter.Kernel` với `scale=8, offset=128`, cắt viền 1 px và nhân phương sai với `64` để không bị bão hoà trên ảnh 8-bit; `routing_table` cần cộng thời gian review của người vào latency cho các ca định tuyến sang `human` khi tính `p95_latency_ms`; và `submission/converter.py` phải viết độc lập, không tạo `__pycache__` trong `submission/`). Đã rà soát từng docstring cùng toàn bộ test suite để đảm bảo 72/72 test pass trước khi bàn giao nhánh cho 2 thành viên còn lại chạy trên GPU thật.
+
 ## CaoMinhQuang-2A202603906
 
 - Vai trò: Data, Gold Annotation & Report/QA Lead
