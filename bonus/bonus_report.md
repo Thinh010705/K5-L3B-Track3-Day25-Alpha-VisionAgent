@@ -138,4 +138,4 @@ Nhãn người do Cao Minh Quang chấm độc lập, commit 17ed9bb: dmg_01 INC
 
 ## Phạm vi và phần cần nhóm rà lại
 
-B2 không chạy vì cần dữ liệu red-team chéo nhóm. Nhãn should_abstain của BF hiện do trợ lý quan sát, chờ Quang xác nhận; bộ biến thể còn thấy hư hại nên chưa có đủ ca thiếu bằng chứng thật để hiệu chỉnh cổng. BB chỉ có hai chuỗi không có dấu; chưa đủ bằng chứng nhận dạng tiếng Việt có dấu. Các bài có kết quả và phân tích không đồng nghĩa chắc chắn nhận đủ điểm bonus.
+B2 không chạy vì cần dữ liệu red-team chéo nhóm. Nhãn should_abstain của BF hiện do trợ lý quan sát, chờ Quang xác nhận; bộ biến thể còn thấy hư hại nên chưa có đủ ca thiếu bằng chứng thật để hiệu chỉnh cổng. BB chỉ có hai chuỗi không có dấu; chưa đủ bằng chứng nhận dạng tiếng Việt có dấu.
